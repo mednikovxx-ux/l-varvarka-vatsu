@@ -469,6 +469,8 @@ main,footer.foot{position:relative;z-index:1}
 .programs-action{position:sticky;bottom:0;background:var(--mist);padding:20px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;z-index:2}
 .programs-action p{font-size:14px;max-width:38ch;color:var(--sea)}
 .programs-action .btn{flex-shrink:0}
+.programs-phone{font:500 24px/1.5 var(--serif);color:var(--sea);text-decoration:none}
+.programs-phone:hover{text-decoration:underline}
 @keyframes programs-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){
  .programs-invite{padding:24px;flex-direction:column;align-items:stretch}
@@ -792,7 +794,7 @@ addEventListener('load',function(){scrollTo(0,0);});
       </ol>
     </div>
   </div>
-  <div class="programs-action"><p>Администратор расскажет о программе и подберёт удобное время.</p><a class="btn" href="tel:88314110444">Узнать подробнее</a></div>
+  <div class="programs-action"><div><p>Администраторы «Варварки»</p><a class="programs-phone" href="tel:88314110444">8 (831) 411-04-44</a></div><a class="btn" href="https://varvarkaspa.ru/" data-program-book>Узнать подробнее</a></div>
 </dialog>
 
 <script>
@@ -916,6 +918,7 @@ addEventListener('load',function(){scrollTo(0,0);});
     if(w){e.preventDefault();w.click();}
   }
   document.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',openBooking);});
+  document.querySelector('[data-program-book]').addEventListener('click',function(e){if(programs.open)programs.close();openBooking(e);});
 
   /* форма: демо */
   var f=document.getElementById('lead'),msg=document.getElementById('f-msg');
