@@ -76,6 +76,8 @@ a{color:inherit}
 .hero h1{display:flex;flex-direction:column;align-items:center;gap:18px}
 .word{font-family:var(--display);font-weight:400;font-size:clamp(92px,15vw,220px);line-height:.9;letter-spacing:.02em}
 .word span{display:inline-block}
+.word{position:relative}
+.word .registered{position:absolute;top:0;right:-.9em;font:400 .2em/1 Arial,sans-serif;letter-spacing:0}
 .brand{display:flex;align-items:center;justify-content:center}
 .brand img{width:clamp(180px,18vw,240px);height:auto;filter:brightness(0) invert(1);opacity:.96}
 .hero .sub{font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:34ch}
@@ -514,7 +516,7 @@ addEventListener('load',function(){scrollTo(0,0);});
 
   <div class="wrap center">
     <h1>
-      <span class="word" aria-label="Ватсу"><span style="--i:0">В</span><span style="--i:1">а</span><span style="--i:2">т</span><span style="--i:3">с</span><span style="--i:4">у</span></span>
+      <span class="word" aria-label="Ватсу"><span style="--i:0">В</span><span style="--i:1">а</span><span style="--i:2">т</span><span style="--i:3">с</span><span style="--i:4">у</span><sup class="registered" aria-hidden="true">®</sup></span>
       <span class="brand"><img src="img/logo.png" width="240" height="103" alt="Варварка — спа и медицина"></span>
     </h1>
     <p class="sub">Час в тёплой воде 34 °C в руках мастера. Тело становится невесомым, голова затихает.</p>
