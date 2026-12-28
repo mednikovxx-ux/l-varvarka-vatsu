@@ -796,7 +796,7 @@ addEventListener('load',function(){scrollTo(0,0);});
       </ol>
     </div>
   </div>
-  <div class="programs-action"><div><p>Администраторы «Варварки»</p><a class="programs-phone" href="tel:88314110444">8 (831) 411-04-44</a></div><a class="btn" href="https://varvarkaspa.ru/" data-program-book>Узнать подробнее</a></div>
+  <div class="programs-action"><div><p>Администраторы «Варварки»</p><a class="programs-phone" href="tel:88314110444">8 (831) 411-04-44</a></div><a class="btn" href="?widget=1&amp;unit=528c59b9-6905-41fa-84bf-024d2c183b48&amp;service=27d413be-fec2-11f1-9c21-005056838031" data-program-book data-service="27d413be-fec2-11f1-9c21-005056838031">Узнать подробнее</a></div>
 </dialog>
 
 <script>
@@ -815,6 +815,9 @@ addEventListener('load',function(){scrollTo(0,0);});
       document.getElementById('program-name').textContent=plus?'Терапия тела Plus':'Терапия тела';
       document.getElementById('program-minutes').textContent=plus?'150':'120';
       document.getElementById('program-foot').hidden=!plus;
+      var booking=programs.querySelector('[data-program-book]');
+      booking.dataset.service=plus?'':'27d413be-fec2-11f1-9c21-005056838031';
+      booking.href=plus?'?widget=1&unit=528c59b9-6905-41fa-84bf-024d2c183b48':'?widget=1&unit=528c59b9-6905-41fa-84bf-024d2c183b48&service=27d413be-fec2-11f1-9c21-005056838031';
       document.getElementById('program-panel').setAttribute('aria-labelledby',tab.id);
     }
     programOpen.addEventListener('click',function(e){e.preventDefault();opener=document.activeElement;savedOverflow=document.body.style.overflow;programs.showModal();document.body.style.overflow='hidden';});
@@ -915,12 +918,21 @@ addEventListener('load',function(){scrollTo(0,0);});
   })();
 
   /* онлайн-запись: виджет Reservi (тот же, что на сайте Варварки) */
-  function openBooking(e){
-    var w=document.querySelector('[class*="reservi-widget"][class*="button-root"]');
-    if(w){e.preventDefault();w.click();}
+  function openBooking(e,serviceId){
+    if(window.ReserviWidget&&typeof window.ReserviWidget.open==='function'){
+      e.preventDefault();
+      var options={unit:'528c59b9-6905-41fa-84bf-024d2c183b48'};
+      if(serviceId)options.services=[serviceId];
+      window.ReserviWidget.open(options);
+      return;
+    }
+    if(!serviceId){
+      var w=document.querySelector('[class*="reservi-widget"][class*="button-root"]');
+      if(w){e.preventDefault();w.click();}
+    }
   }
   document.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',openBooking);});
-  document.querySelector('[data-program-book]').addEventListener('click',function(e){if(programs.open)programs.close();openBooking(e);});
+  document.querySelector('[data-program-book]').addEventListener('click',function(e){if(programs.open)programs.close();openBooking(e,this.dataset.service);});
 
   /* форма: демо */
   var f=document.getElementById('lead'),msg=document.getElementById('f-msg');
@@ -930,6 +942,6 @@ addEventListener('load',function(){scrollTo(0,0);});
     msg.textContent='Это демо: на сайте салона заявка уйдёт администратору.';});
 })();
 </script>
-<script src="https://reservi.ru/4.0/812443719/" async></script>
+<script src="https://reservi.ru/4.0/812443718/" async></script>
 </body>
 </html>
